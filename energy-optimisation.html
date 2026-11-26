@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07140e">
+<title>Energy Optimisation Solutions | Next Grid</title>
+<meta name="description" content="Efficiency, controls and optimisation opportunities are often skipped in the rush to solar. Next Grid starts with an energy gap analysis and... Next Grid, C&amp;I energy managed services.">
+<meta name="author" content="Next Grid">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Energy Optimisation Solutions | Next Grid">
+<meta property="og:description" content="Efficiency, controls and optimisation opportunities are often skipped in the rush to solar. Next Grid starts with an energy gap analysis and... Next Grid, C&amp;I energy managed services.">
+<meta property="og:image" content="./assets/logo-full.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: {DEFAULT:'#1fa862', 50:'#ecfbf3', 100:'#d0f5e1', 200:'#a3eac4', 300:'#6fdba3', 400:'#3cc47c', 500:'#1fa862', 600:'#15884f', 700:'#136c41', 800:'#125636', 900:'#0e3f28'},
+        accent:  {DEFAULT:'#12a593', 50:'#e8fbf8', 100:'#c4f4ec', 200:'#8ee8da', 300:'#54d6c3', 400:'#24c0aa', 500:'#12a593', 600:'#0d8577', 700:'#0f6a60', 800:'#10544d', 900:'#0b3b37'},
+        lime:    {DEFAULT:'#7ed957', 300:'#a6e88a', 500:'#7ed957'},
+        ink:     {DEFAULT:'#07140e', 900:'#040c08', 800:'#07140e', 700:'#0e2219', 600:'#163025', 500:'#23443a', 400:'#4b6a5e'},
+        mist:    {DEFAULT:'#f4faf6', dark:'#e1eee6'}
+      },
+      fontFamily: {
+        display: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        sans:    ['"DM Sans"', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { font-family:"DM Sans", system-ui, sans-serif; color:#163025; background:#fff; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4,.font-display { font-family:"Hanken Grotesk", system-ui, sans-serif; letter-spacing:-.02em; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(40px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes spinSlow { to { transform:rotate(360deg) } }
+  @keyframes dash { to { stroke-dashoffset:-24 } }
+  @keyframes flow { to { stroke-dashoffset:-400 } }
+  @keyframes shimmer { from { background-position:0 0 } to { background-position:200px 0 } }
+  @keyframes pulseRing { 0% { box-shadow:0 0 0 0 rgba(31,168,98,.5) } 70% { box-shadow:0 0 0 18px rgba(31,168,98,0) } 100% { box-shadow:0 0 0 0 rgba(31,168,98,0) } }
+  @keyframes floaty { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
+  @keyframes scrollDot { 0% { transform:translateY(0); opacity:1 } 80% { transform:translateY(14px); opacity:0 } 100% { opacity:0 } }
+  @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.25 } }
+  .fade-up { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay:.1s } .d2 { animation-delay:.25s } .d3 { animation-delay:.4s } .d4 { animation-delay:.55s } .d5 { animation-delay:.7s }
+
+  .reveal { opacity:0; transform:translateY(36px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .reveal.r2 { transition-delay:.1s } .reveal.r3 { transition-delay:.2s } .reveal.r4 { transition-delay:.3s }
+
+  .grad-text { background:linear-gradient(90deg,#1fa862 0%,#15a07a 55%,#12a593 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .glow-text { background:linear-gradient(90deg,#a6e88a 0%,#7ed957 35%,#54d6c3 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-bg { background:linear-gradient(135deg,#1fa862 0%,#15937a 60%,#0d8577 100%); }
+  .lime-bg { background:linear-gradient(135deg,#7ed957 0%,#3cc47c 50%,#24c0aa 100%); }
+
+  /* Grid texture: the "next grid" motif, used on dark sections */
+  .grid-tex { background-image:linear-gradient(rgba(126,217,87,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(126,217,87,.07) 1px, transparent 1px); background-size:56px 56px; }
+  .grid-tex-light { background-image:linear-gradient(rgba(31,168,98,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(31,168,98,.07) 1px, transparent 1px); background-size:48px 48px; }
+
+  /* Parallax hero */
+  .hero-bg { background-image:url('./assets/hero-substation.jpg'); background-size:cover; background-position:center; background-attachment:fixed; }
+  .hero-overlay { background: linear-gradient(105deg, rgba(4,12,8,.97) 0%, rgba(7,20,14,.9) 42%, rgba(10,40,26,.82) 72%, rgba(14,90,70,.62) 100%); }
+  .hero-fade { height:120px; background:linear-gradient(to bottom, rgba(255,255,255,0), #fff); pointer-events:none; }
+  .ring-deco { position:absolute; pointer-events:none; animation:spinSlow 90s linear infinite; }
+  .parallax-band { background-size:cover; background-position:center; background-attachment:fixed; }
+  @media (max-width:768px) { .hero-bg, .parallax-band { background-attachment:scroll; } }
+  .power-lines path { fill:none; stroke-linecap:round; }
+  .power-lines .base { stroke:rgba(126,217,87,.14); stroke-width:1.2; }
+  .power-lines .pulse { stroke:url(#pulsegrad); stroke-width:2.2; stroke-dasharray:60 340; animation:flow 6s linear infinite; }
+  .power-lines .pulse.p2 { animation-duration:8s; animation-delay:-3s; }
+  .power-lines .pulse.p3 { animation-duration:7s; animation-delay:-5s; }
+  .power-lines circle { fill:#7ed957; animation:blink 2.4s ease-in-out infinite; }
+
+  .glass { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .paper-glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
+
+  /* Hero orbit: the 8-step pathway as a ring */
+  .orbit { position:relative; width:100%; max-width:470px; aspect-ratio:1/1; margin:0 auto; }
+  .orbit .ring { position:absolute; inset:9%; border-radius:50%; border:2px dashed rgba(126,217,87,.35); animation:spinSlow 60s linear infinite; }
+  .orbit .ring2 { position:absolute; inset:24%; border-radius:50%; border:1px solid rgba(84,214,195,.25); }
+  .orbit-core { position:absolute; left:50%; top:50%; width:40%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 35% 30%, rgba(126,217,87,.28), rgba(7,20,14,.85) 70%); box-shadow:0 0 0 14px rgba(31,168,98,.08), 0 0 60px rgba(126,217,87,.25); }
+  .orbit-core img { width:70%; animation:floaty 5s ease-in-out infinite; }
+  .orbit-node { position:absolute; width:19%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(7,20,14,.75); border:1.5px solid rgba(126,217,87,.55); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; color:#fff; text-align:center; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:transform .3s ease, background .3s ease; }
+  .orbit-node:hover { transform:translate(-50%,-50%) scale(1.1); background:rgba(31,168,98,.5); }
+  .orbit-node i { color:#a6e88a; font-size:clamp(.85rem,1.6vw,1.1rem); }
+  .orbit-node span { font-size:clamp(.55rem,1vw,.68rem); font-weight:700; letter-spacing:.02em; line-height:1.1; }
+  .orbit-node b { position:absolute; top:-6px; right:-4px; width:22px; height:22px; border-radius:50%; background:#7ed957; color:#07140e; font-size:.62rem; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:"Hanken Grotesk",sans-serif; }
+
+  /* Nav */
+  #main-nav { transition: background .35s ease, box-shadow .35s ease, padding .35s ease; }
+  #main-nav.scrolled { background:rgba(255,255,255,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 6px 30px rgba(7,20,14,.08); padding-top:.65rem; padding-bottom:.65rem; }
+  #main-nav .nav-link { color:rgba(255,255,255,.85); }
+  #main-nav .nav-link:hover { color:#a6e88a; }
+  #main-nav.scrolled .nav-link { color:#163025; }
+  #main-nav.scrolled .nav-link:hover { color:#1fa862; }
+  #main-nav .brand-name { color:#fff; }
+  #main-nav.scrolled .brand-name { color:#07140e; }
+  #main-nav .brand-sub { color:rgba(255,255,255,.55); }
+  #main-nav.scrolled .brand-sub { color:#4b6a5e; }
+  #main-nav .burger-line { background:#fff; }
+  #main-nav.scrolled .burger-line { background:#07140e; }
+  .nav-link { position:relative; }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:linear-gradient(90deg,#7ed957,#12a593); transition:width .3s ease; }
+  .nav-link:hover::after { width:100%; }
+
+  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
+  #mobile-menu.open { max-height:640px; }
+  .burger-line { display:block; width:22px; height:2px; border-radius:2px; transition: transform .3s ease, opacity .3s ease; }
+  #burger.open .l1 { transform:translateY(6px) rotate(45deg); }
+  #burger.open .l2 { opacity:0; }
+  #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
+
+  /* Buttons */
+  .btn-primary { background:linear-gradient(135deg,#1fa862,#15937a 60%,#0d8577); color:#fff; box-shadow:0 4px 20px rgba(31,168,98,.4); transition:transform .25s ease, box-shadow .25s ease; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(31,168,98,.55); }
+  .btn-ink { background:#07140e; color:#fff; box-shadow:0 4px 20px rgba(7,20,14,.25); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .btn-ink:hover { transform:translateY(-2px); background:#0e2219; box-shadow:0 8px 32px rgba(7,20,14,.35); }
+  .btn-outline { border:2px solid rgba(255,255,255,.6); color:#fff; background:rgba(7,20,14,.45); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:transform .25s ease, background .25s ease, border-color .25s ease; }
+  .btn-outline:hover { transform:translateY(-2px); background:rgba(255,255,255,.1); border-color:#fff; }
+
+  .eyebrow { display:inline-flex; align-items:center; gap:.75rem; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#4b6a5e; }
+  .eyebrow::before { content:''; width:42px; height:2px; background:linear-gradient(90deg,#7ed957,#12a593); border-radius:2px; }
+  .eyebrow.dark { color:rgba(255,255,255,.6); }
+  .section-badge { display:inline-flex; align-items:center; gap:.5rem; background:linear-gradient(135deg,#ecfbf3,#e8fbf8); color:#136c41; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.4rem 1rem; border-radius:50px; border:1px solid #d0f5e1; }
+  .section-badge.dark { background:rgba(126,217,87,.1); color:#a6e88a; border:1px solid rgba(126,217,87,.3); }
+  .accent-divider { width:48px; height:3px; background:linear-gradient(90deg,#7ed957,#12a593); border-radius:4px; }
+
+  .card-lift { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .card-lift:hover { transform:translateY(-6px); box-shadow:0 24px 50px -14px rgba(14,63,40,.25); border-color:#a3eac4; }
+  .icon-tile { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .card-lift:hover .icon-tile { transform: scale(1.08) rotate(-3deg); }
+  .num-chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.5rem; height:2.5rem; border-radius:10px; font-family:"Hanken Grotesk",sans-serif; font-weight:800; color:#fff; font-size:.95rem; background:linear-gradient(135deg,#3cc47c,#15884f); }
+
+  /* Hub */
+  .hub { position:relative; width:100%; max-width:540px; aspect-ratio:1/1; margin:0 auto; }
+  .hub svg.links { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hub svg.links line { stroke:url(#hubgrad); stroke-width:1.8; stroke-dasharray:5 7; animation:dash 1.6s linear infinite; }
+  .hub-center { position:absolute; left:50%; top:50%; width:38%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; box-shadow:0 0 0 18px rgba(31,168,98,.09), 0 0 0 36px rgba(31,168,98,.05), 0 30px 60px -20px rgba(31,168,98,.6); }
+  .hub-node { position:absolute; width:22%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:#fff; border:2px solid #a3eac4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; text-align:center; box-shadow:0 12px 30px -12px rgba(7,20,14,.25); transition:transform .3s ease, box-shadow .3s ease; }
+  .hub-node:hover { transform:translate(-50%,-50%) scale(1.08); box-shadow:0 18px 40px -12px rgba(31,168,98,.45); }
+  .hub-node span { font-size:clamp(.58rem,1.5vw,.78rem); font-weight:700; color:#163025; line-height:1.15; padding:0 .3rem; }
+  .hub-node i { font-size:clamp(.9rem,2.4vw,1.3rem); color:#1fa862; }
+
+  /* Pathway snake */
+  .path-step { position:relative; z-index:1; }
+  .step-circle { width:96px; height:96px; border-radius:50%; background:#fff; border:2px solid #a3eac4; box-shadow:0 0 0 9px rgba(31,168,98,.06); color:#1fa862; display:flex; align-items:center; justify-content:center; font-size:1.8rem; position:relative; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+  .path-step:hover .step-circle { transform:translateY(-4px) scale(1.06); box-shadow:0 0 0 9px rgba(31,168,98,.1), 0 18px 34px -12px rgba(31,168,98,.5); }
+  .step-num { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:34px; height:34px; border-radius:50%; color:#fff; font-family:"Hanken Grotesk",sans-serif; font-weight:800; font-size:.8rem; display:flex; align-items:center; justify-content:center; border:3px solid #fff; background:linear-gradient(135deg,#3cc47c,#15884f); }
+  .flow-line { position:absolute; height:4px; border-radius:4px; background:linear-gradient(90deg,#a3eac4 0 50%,#1fa862 50% 100%); background-size:40px 4px; animation:shimmer 2.2s linear infinite; }
+  .flow-line.rev { animation-direction:reverse; }
+  .flow-turn { position:absolute; border:4px solid #3cc47c; border-left:none; border-radius:0 120px 120px 0; }
+  .flow-turn::after { content:''; position:absolute; left:-2px; bottom:-10px; border:8px solid transparent; border-right-color:#3cc47c; }
+  @media (min-width:1024px) { .path-step { height:262px; } }
+
+  /* Platform */
+  .donut circle.track { stroke:#e1eee6; }
+  .donut circle.val { stroke:url(#donutgrad); stroke-linecap:round; transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1); }
+  .bar { height:9px; border-radius:6px; background:#e1eee6; overflow:hidden; }
+  .bar > div { height:100%; border-radius:6px; width:0; background:linear-gradient(90deg,#3cc47c,#12a593); transition:width 1.4s cubic-bezier(.22,1,.36,1); }
+  .stake { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+  .stake:hover { transform:translateX(4px); border-color:#a3eac4; box-shadow:0 12px 30px -16px rgba(31,168,98,.4); }
+  .chain-dot { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#a6e88a; font-size:1.15rem; border:2px solid rgba(126,217,87,.55); background:rgba(126,217,87,.08); transition:transform .3s ease, background .3s ease; }
+  .chain-item:hover .chain-dot { transform:scale(1.1); background:rgba(126,217,87,.22); }
+
+  /* Gauges */
+  .gauge circle { fill:none; stroke-width:9; }
+  .gauge .g-track { stroke:rgba(255,255,255,.1); }
+  .gauge .g-val { stroke:url(#gaugegrad); stroke-linecap:round; stroke-dasharray:283; stroke-dashoffset:283; transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1); transform:rotate(-90deg); transform-origin:50% 50%; }
+
+  /* Layers */
+  .layer { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .layer:hover { transform:translateY(-4px); box-shadow:0 24px 50px -18px rgba(14,63,40,.25); border-color:#a3eac4; }
+  .layer-num { font-family:"Hanken Grotesk",sans-serif; font-weight:900; font-size:4.5rem; line-height:1; background:linear-gradient(180deg,#d0f5e1,#ffffff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .svc-card img { transition: transform .9s cubic-bezier(.22,1,.36,1); }
+  .svc-card:hover img { transform: scale(1.07); }
+  .hex-card img { transition: transform .4s cubic-bezier(.22,1,.36,1); }
+  .hex-card:hover img { transform: rotate(-8deg) scale(1.08); }
+
+  .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
+  .faq-item.open .faq-answer { max-height:360px; }
+  .faq-item .chev { transition: transform .35s ease; }
+  .faq-item.open .chev { transform: rotate(180deg); }
+  .faq-item.open { border-color:#a3eac4; box-shadow:0 12px 32px -14px rgba(31,168,98,.35); }
+
+  .field { width:100%; border:1.5px solid #dbe9e1; border-radius:12px; padding:.8rem 1rem; font:inherit; font-size:.95rem; background:#fff; color:#163025; transition:border-color .2s ease, box-shadow .2s ease; }
+  .field:focus { outline:none; border-color:#1fa862; box-shadow:0 0 0 4px rgba(31,168,98,.14); }
+  .label { display:block; font-size:.82rem; font-weight:600; color:#163025; margin-bottom:.4rem; }
+
+  .scroll-mouse { width:24px; height:38px; border:2px solid rgba(255,255,255,.55); border-radius:14px; position:relative; }
+  .scroll-mouse::after { content:''; position:absolute; left:50%; top:7px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:#7ed957; animation:scrollDot 1.8s ease-in-out infinite; }
+
+  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:all .35s ease; }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none; }
+
+  #wa-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,.4); z-index:9998; transition:transform .25s ease, box-shadow .25s ease; }
+  #wa-float:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 8px 30px rgba(37,211,102,.55); }
+  #wa-float .wa-tip { position:absolute; left:66px; white-space:nowrap; background:#07140e; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:8px; opacity:0; transform:translateX(-6px); transition:all .25s ease; pointer-events:none; }
+  #wa-float:hover .wa-tip { opacity:1; transform:none; }
+
+  section[id] { scroll-margin-top:84px; }
+  .form-status { display:none; }
+  .form-status.show { display:block; }
+</style>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="shortcut icon" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/mark-256.png">
+  </head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav" class="fixed top-0 inset-x-0 z-50 py-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-8 flex items-center justify-between gap-3 sm:gap-6">
+    <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 xl:shrink-0" aria-label="Next Grid home">
+      <img src="./assets/mark-256.png" alt="Next Grid" class="w-10 h-10 sm:w-12 sm:h-12 shrink-0">
+      <span class="leading-tight">
+        <span class="brand-name block font-display font-black uppercase tracking-wide text-[1rem] sm:text-[1.2rem] whitespace-nowrap transition-colors">Next Grid</span>
+        <span class="brand-sub block text-[.55rem] sm:text-[.62rem] font-bold uppercase tracking-[.16em] sm:tracking-[.2em] whitespace-nowrap transition-colors">C&amp;I energy managed services</span>
+      </span>
+    </a>
+    <div class="hidden xl:flex items-center gap-6 text-[.9rem] font-medium whitespace-nowrap">
+      <a href="index.html#gap" class="nav-link transition-colors">The gap</a>
+      <a href="index.html#pathway" class="nav-link transition-colors">Pathway</a>
+      <a href="index.html#platform" class="nav-link transition-colors">Platform</a>
+      <a href="index.html#layers" class="nav-link transition-colors">Service layers</a>
+      <a href="index.html#services" class="nav-link transition-colors">Infrastructure</a>
+      <a href="partner-programme.html" class="nav-link transition-colors">Partners</a>
+      <a href="index.html#contact" class="nav-link transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden sm:inline-flex btn-primary rounded-full px-5 py-2.5 text-sm font-semibold items-center gap-2 whitespace-nowrap"><i class="fas fa-bolt text-xs"></i> Book a consultation</a>
+      <button id="burger" class="xl:hidden shrink-0 w-11 h-11 flex flex-col items-center justify-center gap-[4px]" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-line l1"></span><span class="burger-line l2"></span><span class="burger-line l3"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden bg-white">
+    <div class="px-5 py-4 flex flex-col gap-1 text-ink-700 font-medium border-t border-mist-dark">
+      <a href="index.html#gap" class="mobile-link py-2.5">The energy management gap</a>
+      <a href="index.html#pathway" class="mobile-link py-2.5">Managed pathway</a>
+      <a href="index.html#platform" class="mobile-link py-2.5">Platform</a>
+      <a href="index.html#layers" class="mobile-link py-2.5">Service layers</a>
+      <a href="index.html#services" class="mobile-link py-2.5">Electrical infrastructure</a>
+      <a href="partner-programme.html" class="mobile-link py-2.5">Partner programme</a>
+      <a href="index.html#faq" class="mobile-link py-2.5">FAQ</a>
+      <a href="index.html#contact" class="mobile-link py-2.5">Contact</a>
+      <a href="#contact" class="mobile-link btn-primary rounded-full px-5 py-3 mt-2 text-center font-semibold">Book a consultation</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative min-h-[82vh] flex items-center overflow-hidden bg-ink">
+  <div class="hero-bg absolute inset-0" style="background-image:url('./assets/svc-optimisation-b.jpg')"></div>
+  <div class="hero-overlay absolute inset-0"></div>
+  <div class="grid-tex absolute inset-0 opacity-70"></div>
+  <svg class="power-lines absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="pulsegrad" x1="0" x2="1"><stop offset="0" stop-color="#7ed957" stop-opacity="0"/><stop offset=".6" stop-color="#7ed957"/><stop offset="1" stop-color="#54d6c3"/></linearGradient></defs>
+    <path class="base" d="M-20 760 H520 L600 680 H1460"/><path class="pulse" d="M-20 760 H520 L600 680 H1460"/>
+    <path class="base" d="M900 -20 V220 L980 300 V900"/><path class="pulse p2" d="M900 -20 V220 L980 300 V900"/>
+    <circle cx="600" cy="680" r="4"/><circle cx="980" cy="300" r="4" style="animation-delay:1s"/>
+  </svg>
+  <img src="./assets/mark-512.png" alt="" aria-hidden="true" class="ring-deco w-[560px] -right-40 -top-24 opacity-[.1] hidden md:block">
+  <div class="hero-fade absolute bottom-0 inset-x-0"></div>
+  <div class="relative z-20 max-w-7xl mx-auto px-5 lg:px-8 pt-32 pb-24 w-full">
+    <nav class="fade-up d1 flex flex-wrap items-center gap-2 text-sm text-white/60" aria-label="Breadcrumb">
+      <a href="index.html" class="hover:text-white transition">Home</a><i class="fas fa-chevron-right text-[.6rem]"></i>
+      <a href="index.html#services" class="hover:text-white transition">Services</a><i class="fas fa-chevron-right text-[.6rem]"></i>
+      <span class="text-white/85">Energy Optimisation Solutions</span>
+    </nav>
+    <div class="mt-6 flex items-center gap-4 fade-up d2">
+      <span class="w-16 h-16 rounded-2xl lime-bg text-ink flex items-center justify-center text-2xl shadow-lg shadow-primary/30"><i class="fas fa-gauge-high"></i></span>
+      <span class="glass rounded-full px-4 py-2 text-white/85 text-xs font-semibold uppercase tracking-[.16em]">Energy Optimisation Solutions</span>
+    </div>
+    <h1 class="fade-up d3 mt-6 font-display font-black text-white text-[2.4rem] leading-[1.04] sm:text-6xl max-w-4xl">Find the savings that get skipped in the rush to solar.</h1>
+    <p class="fade-up d4 mt-5 font-display font-extrabold text-2xl sm:text-3xl glow-text inline-block">Efficiency, monitoring and control</p>
+    <div class="fade-up d5 mt-9 flex flex-wrap gap-4">
+      <a href="#contact" class="btn-primary rounded-full px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-comments"></i> Let's talk</a>
+      <a href="tel:+27795857454" class="btn-outline rounded-full px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-phone"></i> +27 79 585 7454</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="relative py-24 lg:py-28 overflow-hidden">
+  <div class="grid-tex-light absolute inset-0 pointer-events-none"></div>
+  <div class="paper-glow w-[480px] h-[480px] -right-40 -top-20 bg-primary-100 opacity-60"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal relative">
+      <img src="./assets/svc-optimisation-a.jpg" alt="Energy Optimisation Solutions" class="w-full aspect-[4/3] object-cover rounded-[28px] shadow-2xl shadow-ink/20" loading="lazy">
+      <div class="absolute -bottom-6 -right-3 sm:right-6 rounded-2xl bg-white/95 shadow-xl px-5 py-4 flex items-center gap-3 border border-mist-dark">
+        <span class="w-11 h-11 rounded-xl grad-bg flex items-center justify-center text-white"><i class="fas fa-gauge-high"></i></span>
+        <div><div class="text-xs font-bold uppercase tracking-[.14em] text-ink-400">Next Grid</div><div class="font-display font-bold text-ink">Efficiency, monitoring and control</div></div>
+      </div>
+    </div>
+    <div class="reveal r2">
+      <span class="eyebrow">Energy Optimisation Solutions</span>
+      <h2 class="mt-5 font-display font-black text-4xl sm:text-[2.7rem] leading-[1.06] text-ink">What we deliver</h2>
+      <p class="mt-5 text-lg text-ink-400 leading-relaxed">Efficiency, controls and optimisation opportunities are often skipped in the rush to solar. Next Grid starts with an energy gap analysis and low-cost/no-cost savings, then adds real-time monitoring, asset management and technology-driven regulation so improvement is measured, controlled and sustained.</p>
+      <ul class="mt-8 space-y-5"><li class="flex gap-4"><span class="shrink-0 w-12 h-12 rounded-xl bg-primary-50 text-primary flex items-center justify-center text-lg"><i class="fas fa-magnifying-glass-chart"></i></span><div><h3 class="font-display font-bold text-ink">Energy efficiency solutions</h3><p class="text-sm text-ink-400">Energy gap analysis and low-cost/no-cost energy savings.</p></div></li><li class="flex gap-4"><span class="shrink-0 w-12 h-12 rounded-xl bg-accent-50 text-accent-600 flex items-center justify-center text-lg"><i class="fas fa-tower-cell"></i></span><div><h3 class="font-display font-bold text-ink">Energy management services</h3><p class="text-sm text-ink-400">Real-time monitoring and asset management.</p></div></li><li class="flex gap-4"><span class="shrink-0 w-12 h-12 rounded-xl bg-primary-50 text-primary flex items-center justify-center text-lg"><i class="fas fa-wave-square"></i></span><div><h3 class="font-display font-bold text-ink">Voltage &amp; frequency regulation</h3><p class="text-sm text-ink-400">Technology-driven energy savings.</p></div></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRID ============ -->
+<section id="detail" class="relative py-24 lg:py-28 bg-ink text-white overflow-hidden">
+  <div class="grid-tex absolute inset-0 pointer-events-none"></div>
+  <img src="./assets/mark-512.png" alt="" aria-hidden="true" class="ring-deco w-[460px] -left-36 -bottom-40 opacity-[.08]">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-3xl reveal">
+      <div class="section-badge dark"><i class="fas fa-bolt text-xs"></i> Energy Optimisation Solutions</div>
+      <h2 class="mt-5 font-display font-black text-4xl sm:text-5xl leading-[1.05]">What optimisation covers</h2>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="reveal card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl lime-bg text-ink flex items-center justify-center text-xl"><i class="fas fa-magnifying-glass-chart"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Energy gap analysis</h3><p class="mt-1 text-sm text-white/55">Where the waste really is</p></div><div class="reveal r2 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl grad-bg text-white flex items-center justify-center text-xl"><i class="fas fa-hand-holding-dollar"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Low-cost / no-cost savings</h3><p class="mt-1 text-sm text-white/55">Quick wins first</p></div><div class="reveal r3 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl bg-white text-primary-700 flex items-center justify-center text-xl"><i class="fas fa-tower-cell"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Real-time monitoring</h3><p class="mt-1 text-sm text-white/55">See load as it happens</p></div><div class="reveal r4 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl lime-bg text-ink flex items-center justify-center text-xl"><i class="fas fa-boxes-stacked"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Asset management</h3><p class="mt-1 text-sm text-white/55">Asset-level visibility</p></div><div class="reveal card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl grad-bg text-white flex items-center justify-center text-xl"><i class="fas fa-wave-square"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Voltage regulation</h3><p class="mt-1 text-sm text-white/55">Technology-driven savings</p></div><div class="reveal r2 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl bg-white text-primary-700 flex items-center justify-center text-xl"><i class="fas fa-signal"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Frequency regulation</h3><p class="mt-1 text-sm text-white/55">Stable, efficient supply</p></div><div class="reveal r3 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl lime-bg text-ink flex items-center justify-center text-xl"><i class="fas fa-credit-card"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Payment systems</h3><p class="mt-1 text-sm text-white/55">Energy integration</p></div><div class="reveal r4 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl grad-bg text-white flex items-center justify-center text-xl"><i class="fas fa-diagram-project"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Energy management systems</h3><p class="mt-1 text-sm text-white/55">Integration &amp; optimisation</p></div></div>
+  </div>
+</section>
+
+<!-- ============ PATHWAY FIT ============ -->
+<section id="fit" class="relative py-24 lg:py-28 bg-mist overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto reveal">
+      <div class="section-badge"><i class="fas fa-route text-xs"></i> Inside the managed pathway</div>
+      <h2 class="mt-5 font-display font-black text-3xl sm:text-4xl leading-[1.08] text-ink">Where this sits in our <span class="grad-text">8-step managed service</span></h2>
+      <p class="mt-5 text-ink-400 leading-relaxed">Each service can stand alone, but the full value is created when it runs inside one programme, from baseline to funded execution.</p>
+    </div>
+    <div class="mt-12 reveal relative rounded-[28px] bg-white border border-mist-dark p-6 sm:p-10 shadow-lg shadow-primary-900/5">
+      <div class="hidden sm:block absolute left-[8%] right-[8%] top-[4.6rem] flow-line"></div>
+      <div class="relative grid grid-cols-4 sm:grid-cols-8 gap-y-8 gap-x-2"><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl bg-white text-primary-300 border-2 border-mist-dark"><i class="fas fa-file-lines"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-mist-dark text-ink-400">01</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink-400">Baseline</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl lime-bg text-ink shadow-lg shadow-primary/40"><i class="fas fa-wave-square"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-ink text-lime">02</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink">Diagnose</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl bg-white text-primary-300 border-2 border-mist-dark"><i class="fas fa-magnifying-glass"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-mist-dark text-ink-400">03</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink-400">Assure</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl bg-white text-primary-300 border-2 border-mist-dark"><i class="fas fa-users"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-mist-dark text-ink-400">04</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink-400">Govern</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl lime-bg text-ink shadow-lg shadow-primary/40"><i class="fas fa-sliders"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-ink text-lime">05</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink">Instrument</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl lime-bg text-ink shadow-lg shadow-primary/40"><i class="fas fa-gear"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-ink text-lime">06</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink">Optimise</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl bg-white text-primary-300 border-2 border-mist-dark"><i class="fas fa-solar-panel"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-mist-dark text-ink-400">07</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink-400">Structure</p></div><div class="flex flex-col items-center text-center"><div class="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center text-xl bg-white text-primary-300 border-2 border-mist-dark"><i class="fas fa-chart-column"></i><span class="absolute -top-2 -right-1 w-6 h-6 rounded-full text-[.62rem] font-extrabold flex items-center justify-center border-2 border-white bg-mist-dark text-ink-400">08</span></div><p class="mt-2 text-xs sm:text-sm font-semibold text-ink-400">Deliver &amp; Verify</p></div></div>
+    </div>
+    <div class="mt-12 reveal max-w-4xl mx-auto text-center">
+      <i class="fas fa-quote-left text-3xl text-primary-300"></i>
+      <p class="mt-4 font-display font-bold text-xl sm:text-2xl leading-relaxed text-ink-600">You convert information into controlled operational improvement: demand reduction, operational discipline and optimisation, tracked against the same evidence base.</p>
+      <a href="index.html#pathway" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-800 transition">See the full pathway <i class="fas fa-arrow-right text-xs"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIBLINGS ============ -->
+<section id="more" class="relative py-20 bg-ink-800 text-white overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <div class="section-badge dark"><i class="fas fa-circle-nodes text-xs"></i> Our services</div>
+      <h2 class="mt-5 font-display font-black text-3xl sm:text-4xl leading-tight">Empowering the renewable &amp; electrical <span class="glow-text">infrastructure value chain.</span></h2>
+      <p class="mt-4 text-white/65 leading-relaxed">Supplier, EPCM or co-developer roles depending on project needs, with end-to-end management and quality assurance and compliance oversight.</p>
+    </div>
+    <div class="reveal r2 space-y-3"><a href="balance-of-plant-reticulation.html" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.03] hover:border-white/30 p-4 transition"><span class="shrink-0 w-12 h-12 rounded-xl bg-white/10 text-lime flex items-center justify-center text-lg"><i class="fas fa-bolt"></i></span><span class="flex-1 font-display font-bold">Balance of Plant &amp; Electrical Reticulation</span><i class="fas fa-arrow-right text-white/40 group-hover:text-lime group-hover:translate-x-1 transition"></i></a><a href="renewable-energy-systems.html" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.03] hover:border-white/30 p-4 transition"><span class="shrink-0 w-12 h-12 rounded-xl bg-white/10 text-lime flex items-center justify-center text-lg"><i class="fas fa-solar-panel"></i></span><span class="flex-1 font-display font-bold">Renewable Energy Systems</span><i class="fas fa-arrow-right text-white/40 group-hover:text-lime group-hover:translate-x-1 transition"></i></a><a href="energy-optimisation.html" class="group flex items-center gap-4 rounded-2xl border border-lime/60 bg-white/[.08] p-4 transition" aria-current="page"><span class="shrink-0 w-12 h-12 rounded-xl lime-bg text-ink flex items-center justify-center text-lg"><i class="fas fa-gauge-high"></i></span><span class="flex-1 font-display font-bold">Energy Optimisation Solutions</span><span class="text-[.65rem] font-bold uppercase tracking-[.14em] text-lime">You are here</span></a></div>
+  </div>
+</section>
+
+<!-- ============ ENQUIRE ============ -->
+<section id="contact" class="relative py-24 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="section-badge"><i class="fas fa-comments text-xs"></i> Ready to talk?</div>
+      <h2 class="mt-5 font-display font-black text-4xl sm:text-5xl leading-[1.05] text-ink">Want to see where your energy is going?</h2>
+      <div class="accent-divider mx-auto mt-6"></div>
+      <p class="mt-6 text-lg text-ink-400">Send us a few details and the Next Grid team will come back to you.</p>
+    </div>
+    <div class="mt-14 grid lg:grid-cols-5 gap-8">
+      <div class="reveal lg:col-span-2 relative overflow-hidden rounded-[28px] bg-ink text-white p-8 sm:p-10">
+        <div class="grid-tex absolute inset-0 pointer-events-none"></div>
+        <img src="./assets/mark-512.png" alt="" aria-hidden="true" class="absolute -right-20 -bottom-20 w-72 opacity-15 pointer-events-none">
+        <h3 class="relative font-display font-black text-2xl">Next Grid</h3>
+        <p class="relative text-white/60 text-sm">C&amp;I energy managed services</p>
+        <ul class="relative mt-8 space-y-6">
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-phone"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Phone</div><a href="tel:+27795857454" class="block font-semibold hover:text-lime-300 transition">+27 79 585 7454</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-envelope"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Email</div><a href="mailto:info@nextgrid.co.za" class="block font-semibold hover:text-lime-300 transition break-all">info@nextgrid.co.za</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-earth-africa"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Markets</div><p class="font-semibold leading-snug">South African and international markets</p></div></li>
+        </ul>
+        <a href="https://wa.me/27795857454?text=Hi%20Next%20Grid%2C%20I%27d%20like%20to%20discuss%20Energy%20Optimisation%20Solutions." target="_blank" rel="noopener" class="relative mt-10 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-5 py-3 text-sm font-semibold hover:brightness-110 transition"><i class="fab fa-whatsapp text-lg"></i> Chat on WhatsApp</a>
+      </div>
+      <form id="contact-form" class="reveal r2 lg:col-span-3 rounded-[28px] border border-mist-dark p-8 sm:p-10 space-y-5 bg-white shadow-xl shadow-ink/5" data-subject="Energy Optimisation Solutions enquiry" action="javascript:void(0)"><div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;"><input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label class="label" for="c-name">Full name *</label><input id="c-name" name="Full name" class="field" required autocomplete="name"></div>
+          <div><label class="label" for="c-company">Company</label><input id="c-company" name="Company" class="field" autocomplete="organization"></div>
+          <div><label class="label" for="c-phone">Phone *</label><input id="c-phone" name="Phone" type="tel" class="field" required autocomplete="tel"></div>
+          <div><label class="label" for="c-email">Email *</label><input id="c-email" name="Email" type="email" class="field" required autocomplete="email"></div>
+        </div>
+        <input type="hidden" name="Interest" value="Energy Optimisation Solutions">
+        <div><label class="label" for="c-msg">How can we help? *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Tell us about your site or project."></textarea></div>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 5 + 7? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-full px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
+        <p class="form-status rounded-xl bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative bg-ink-900 text-white/65 pt-20 pb-28 overflow-hidden">
+  <div class="grid-tex absolute inset-0 pointer-events-none opacity-60"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="./assets/mark-256.png" alt="Next Grid" class="w-14 h-14">
+        <span class="leading-tight"><span class="block font-display font-black uppercase tracking-wide text-white text-lg">Next Grid</span><span class="block text-[.65rem] font-semibold uppercase tracking-[.18em] text-white/45">C&amp;I energy managed services</span></span>
+      </a>
+      <p class="mt-6 text-sm leading-relaxed max-w-md">The C&amp;I opportunity is not one project, it is an operating model. Start with the baseline, govern the optimisation journey, then fund and deliver the right interventions.</p>
+    </div>
+    <div class="md:col-span-3">
+      <h4 class="font-display font-bold text-white">Services</h4>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="balance-of-plant-reticulation.html" class="hover:text-lime-300 transition">Balance of plant &amp; reticulation</a></li>
+        <li><a href="renewable-energy-systems.html" class="hover:text-lime-300 transition">Renewable energy systems</a></li>
+        <li><a href="energy-optimisation.html" class="hover:text-lime-300 transition">Energy optimisation</a></li>
+        <li><a href="index.html#layers" class="hover:text-lime-300 transition">Managed service layers</a></li>
+        <li><a href="partner-programme.html" class="hover:text-lime-300 transition">Partner programme</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <h4 class="font-display font-bold text-white">Explore</h4>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="index.html#gap" class="hover:text-lime-300 transition">The gap</a></li>
+        <li><a href="index.html#pathway" class="hover:text-lime-300 transition">8-step pathway</a></li>
+        <li><a href="index.html#platform" class="hover:text-lime-300 transition">Platform</a></li>
+        <li><a href="index.html#partners" class="hover:text-lime-300 transition">Why Next Grid</a></li>
+        <li><a href="index.html#faq" class="hover:text-lime-300 transition">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <h4 class="font-display font-bold text-white">Contact</h4>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li class="flex gap-3"><i class="fas fa-phone text-primary-400 mt-1"></i><a href="tel:+27795857454" class="hover:text-lime-300 transition">+27 79 585 7454</a></li>
+        <li class="flex gap-3"><i class="fas fa-envelope text-primary-400 mt-1"></i><a href="mailto:info@nextgrid.co.za" class="hover:text-lime-300 transition break-all">info@nextgrid.co.za</a></li>
+        <li class="flex gap-3"><i class="fas fa-earth-africa text-primary-400 mt-1"></i><span>South African and international markets</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
+    <p>&copy; 2026 Next Grid. All rights reserved.</p>
+    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white/70 hover:text-lime-300 transition">Vantage Point Consulting</a></p>
+  </div>
+</footer>
+
+<a id="wa-float" href="https://wa.me/27795857454?text=Hi%20Next%20Grid%2C%20I%27d%20like%20to%20discuss%20energy%20management%20for%20our%20sites." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i><span class="wa-tip">Chat on WhatsApp</span></a>
+<button id="to-top" class="fixed left-[28px] bottom-[92px] z-40 w-11 h-11 rounded-full bg-ink text-white shadow-lg shadow-ink/30 hover:bg-primary" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+(function(){
+  var nav=document.getElementById('main-nav');
+  var toTop=document.getElementById('to-top');
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('scrolled', y>80);
+    toTop.classList.toggle('show', y>600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'});
+    });
+  });
+
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobile-menu');
+  function setMenu(open){ menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if(open) nav.classList.add('scrolled'); else onScroll(); }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Count-up. Figures are the client's own (nextgrid.co.za): >10 MW, >100 MVA, 20+ years, 6+ segments.
+  var cio=new IntersectionObserver(function(entries){ entries.forEach(function(e){
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    var el=e.target, end=+el.dataset.count, t0=null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1400,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }); },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  // Gauges: each ring simply draws closed on view (no implied percentage); the figure inside is the client's own.
+  var gio=new IntersectionObserver(function(entries){ entries.forEach(function(e){
+    if(!e.isIntersecting) return; gio.unobserve(e.target);
+    e.target.style.strokeDashoffset=(283*(1-(+e.target.dataset.g)/100)).toFixed(1);
+  }); },{threshold:.4});
+  document.querySelectorAll('.g-val').forEach(function(el){ gio.observe(el); });
+
+  // Illustrative platform view: donut + bars animate in when seen.
+  var donut=document.getElementById('donut-val'), bars=document.getElementById('bars');
+  if(donut&&bars){
+    var pio=new IntersectionObserver(function(entries){ entries.forEach(function(e){
+      if(!e.isIntersecting) return; pio.unobserve(e.target);
+      if(e.target===donut){ donut.style.strokeDashoffset=(314.16*(1-(+donut.dataset.pct)/100)).toFixed(2); }
+      else { bars.querySelectorAll('[data-w]').forEach(function(b){ b.style.width=b.dataset.w+'%'; }); }
+    }); },{threshold:.4});
+    pio.observe(donut); pio.observe(bars);
+  }
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item=q.parentElement, open=!item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      item.classList.toggle('open', open); q.setAttribute('aria-expanded', open);
+    });
+  });
+
+  // The form opens the visitor's mail client addressed to info@nextgrid.co.za.
+  // The anti-spam listener (injected later) runs after this one and cancels the
+  // submit when it fails, so the hand-off waits a tick and checks defaultPrevented.
+  ['contact-form'].forEach(function(id){
+    var form=document.getElementById(id); if(!form) return;
+    var status=form.querySelector('.form-status');
+    form.addEventListener('submit', function(ev){
+      setTimeout(function(){
+        if(ev.defaultPrevented) return;
+        var lines=[];
+        Array.prototype.forEach.call(form.elements, function(el){
+          if(!el.name || el.name==='website_url_hp' || el.name==='antispam_answer' || el.type==='submit') return;
+          if(el.value.trim()) lines.push(el.name+': '+el.value.trim());
+        });
+        var who=(form.elements['Full name']||{}).value||'';
+        var subject=form.dataset.subject+(who?' from '+who:'');
+        window.location.href='mailto:info@nextgrid.co.za?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+        status.textContent='Thank you. Your email app has opened with your enquiry addressed to info@nextgrid.co.za. Just press send.';
+        status.classList.add('show');
+      }, 0);
+    });
+  });
+})();
+</script>
+<style>#main-nav:not(.scrolled){background:rgba(7,20,14,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}</style>
+
+<script>
+(function(){
+  var _lt=Date.now();
+  var _ans=12;
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp&&hp.value){e.preventDefault();return false;}
+      if(Date.now()-_lt<3000){e.preventDefault();alert('Please wait a moment before submitting.');return false;}
+      var ma=f.querySelector('[name="antispam_answer"]');
+      if(ma&&parseInt(ma.value)!==_ans){e.preventDefault();alert('Incorrect answer. Please try again.');ma.focus();return false;}
+    });
+  });
+})();
+</script>
+
+<!-- Chatbot Widget -->
+<style>
+  #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#07140e; color:#fff; border:2px solid #12a593; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:all 0.3s; }
+  #chatbot-btn-logo { width:78%; height:78%; object-fit:contain; display:block; }
+  #chatbot-label { position:fixed; bottom:98px; right:24px; background:#12a593; color:#ffffff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
+  #chatbot-btn:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(0,0,0,0.3); }
+  #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100vh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
+  #chatbot-window.open { display:flex; }
+  #chat-header { background:#1fa862; color:#fff; padding:16px 16px 12px; }
+  #chat-header h3 { margin:0; font-size:15px; font-weight:700; color:#fff; font-family:inherit; }
+  #chat-header p { margin:3px 0 0; font-size:11px; color:rgba(255,255,255,0.85); }
+  #chat-header .status { display:inline-block; width:8px; height:8px; background:#4ade80; border-radius:50%; margin-right:6px; }
+  #chat-messages { flex:1; overflow-y:auto; padding:14px; min-height:160px; max-height:260px; }
+  .chat-msg { max-width:82%; padding:10px 14px; border-radius:14px; margin-bottom:8px; font-size:13px; line-height:1.5; }
+  .chat-bot { background:#f1f5f9; color:#334155; border-bottom-left-radius:4px; }
+  .chat-user { background:#12a593; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .chat-typing { background:#f1f5f9; color:#94a3b8; border-bottom-left-radius:4px; font-style:italic; }
+  #chat-quick { border-top:1px solid #f1f5f9; padding:8px 14px; display:flex; flex-wrap:wrap; gap:4px; }
+  .chat-chip { padding:5px 10px; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:20px; cursor:pointer; font-size:11px; transition:all 0.2s; white-space:nowrap; }
+  .chat-chip:hover { background:#12a593; color:#fff; border-color:#12a593; }
+  #chat-input-row { display:flex; border-top:1px solid #e2e8f0; }
+  #chat-input { flex:1; border:none; padding:12px 14px; font-size:13px; outline:none; color:#0f172a; background:#fff; caret-color:#0f172a; }
+  #chat-input::placeholder { color:#94a3b8; }
+  #chat-send { background:#12a593; color:#fff; border:none; padding:12px 16px; cursor:pointer; font-size:14px; }
+  #chat-send:hover { opacity:0.9; }
+
+  /* --- floating widget stack (standard across all builds) --- */
+  #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:148px !important; right:24px !important; z-index:999 !important; }
+  @media (max-width:640px) {
+    #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:144px !important; right:18px !important; }
+  }
+  /* stand down while the chat panel or a full-screen drawer is open */
+  body.chat-open #scrollTop, body.chat-open #scroll-top, body.chat-open .scroll-top, body.chat-open #backToTop, body.chat-open #back-to-top, body.chat-open .back-to-top
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+  body.overlay-open #scrollTop, body.overlay-open #scroll-top, body.overlay-open .scroll-top, body.overlay-open #backToTop, body.overlay-open #back-to-top, body.overlay-open .back-to-top,
+  body.overlay-open #chatbot-btn, body.overlay-open #chatbot-label, body.overlay-open #chatbot-window
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+</style>
+
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with Next Grid"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="Next Grid" style="width:80%;height:80%;object-fit:contain"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#12a593;">✕</span></button>
+<div id="chatbot-window">
+  <div id="chat-header">
+    <h3><span class="status"></span>Next Grid</h3>
+    <p>Usually replies instantly</p>
+  </div>
+  <div id="chat-messages">
+    <div class="chat-msg chat-bot">Hi! 👋 Welcome to Next Grid — ask me about our energy services, the partner programme, or how to reach the team — or type your own question below.</div>
+  </div>
+  <div id="chat-quick">
+    <button class="chat-chip" onclick="askChip('What services do you offer?')">Services</button>
+    <button class="chat-chip" onclick="askChip('Who are you?')">About</button>
+    <button class="chat-chip" onclick="askChip('How do I contact you?')">Contact</button>
+  </div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button id="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+var chatKB = [{"keywords": ["who", "about", "company", "tell me about"], "answer": "We're Next Grid! Next Grid provides C&I energy managed services and electrical infrastructure: one accountable programme that connects baseline assurance, engineering insight, optimisation, ESG evidence, funding logic and delivery. It also supplies balance of plant, transformers, mini-substations and MV/LV reticulation, renewable energy systems and energy optimisation, with more than 10 MW developed and deployed and more than 100 MVA of electrical equipment."}, {"keywords": ["hello", "hi", "hey", "good morning", "good afternoon"], "answer": "Hello! Welcome to Next Grid. How can I help you today?"}, {"keywords": ["thank", "thanks", "cheers", "appreciate"], "answer": "You're welcome! Is there anything else I can help you with?"}, {"keywords": ["bye", "goodbye", "later", "that's all"], "answer": "Thanks for chatting! Don't hesitate to reach out if you need anything. Have a great day!"}, {"keywords": ["service", "offer", "do you", "what do", "provide", "help with"], "answer": "We offer: Managed Energy Programme, Baseline & Assurance, Balance of Plant & Electrical Reticulation, Renewable Energy Systems, Energy Optimisation Solutions, Partner & Referral Programme. Would you like details on any specific service?"}, {"keywords": ["managed", "energy", "programme"], "answer": "Managed Energy Programme: An 8-step managed service: baseline, diagnose, assure, govern, instrument, optimise, structure, deliver and verify."}, {"keywords": ["baseline", "assurance"], "answer": "Baseline & Assurance: Bill, tariff and occupancy-cost validation, variance detection, benchmarking and a Scope 1 / Scope 2 evidence base."}, {"keywords": ["balance", "plant", "electrical", "reticulation"], "answer": "Balance of Plant & Electrical Reticulation: Feasibility and consulting, turnkey MV/LV reticulation, transformers, mini-substations, switchgear and E-House solutions."}, {"keywords": ["renewable", "energy", "systems"], "answer": "Renewable Energy Systems: Solar and battery solutions, gas-to-power and microgrids, balance of plant upgrades, with Capex, bank-funded or PPA finance routes."}, {"keywords": ["energy", "optimisation", "solutions"], "answer": "Energy Optimisation Solutions: Energy gap analysis, real-time monitoring and asset management, voltage and frequency regulation."}, {"keywords": ["partner", "referral", "programme"], "answer": "Partner & Referral Programme: Cash-based referral rewards, partnership opportunities and recognition for referrals that become projects."}, {"keywords": ["contact", "phone", "call", "email", "reach", "number", "address", "location", "where"], "answer": "Here's how to reach us:<br>\ud83d\udcde <a href=\"tel:+27795857454\" style=\"color:#12a593;text-decoration:underline\">+27 79 585 7454</a><br>\u2709\ufe0f <a href=\"mailto:info@nextgrid.co.za\" style=\"color:#12a593;text-decoration:underline\">info@nextgrid.co.za</a>"}, {"keywords": ["price", "cost", "quote", "how much", "fee", "rate", "charge", "afford"], "answer": "We'd be happy to provide a free quote! Call us at <a href=\"tel:+27795857454\" style=\"color:#12a593;text-decoration:underline\">+27 79 585 7454</a> or email <a href=\"mailto:info@nextgrid.co.za\" style=\"color:#12a593;text-decoration:underline\">info@nextgrid.co.za</a>, or fill out the contact form on this page."}, {"keywords": ["emergency", "urgent", "asap", "now", "immediately", "today"], "answer": "For urgent matters, call us now at <a href=\"tel:+27795857454\" style=\"color:#12a593;text-decoration:underline;font-weight:bold\">+27 79 585 7454</a>."}];
+
+function toggleChat(){
+  var w=document.getElementById('chatbot-window');
+  w.classList.toggle('open');
+  var _o=w.classList.contains('open');var _lg=document.getElementById('chatbot-btn-logo');if(_lg)_lg.style.display=_o?'none':'block';document.getElementById('chatbot-btn-close').style.display=_o?'block':'none';document.getElementById('chatbot-label').style.display=_o?'none':'block';document.body.classList.toggle('chat-open',_o);
+  if(w.classList.contains('open'))document.getElementById('chat-input').focus();
+}
+
+function addMsg(from,text){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg '+(from==='user'?'chat-user':'chat-bot');
+  if(from==='user'){ d.textContent=text; }
+  else { d.innerHTML=text; }
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function showTyping(){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg chat-typing';
+  d.id='typing';
+  d.textContent='Typing...';
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function hideTyping(){
+  var t=document.getElementById('typing');
+  if(t)t.remove();
+}
+
+function findAnswer(q){
+  var ql=q.toLowerCase().split(/\s+/);
+  var best=null, bestScore=0;
+  for(var i=0;i<chatKB.length;i++){
+    var score=0;
+    var keys=chatKB[i].keywords;
+    for(var j=0;j<keys.length;j++){
+      for(var w=0;w<ql.length;w++){
+        if(ql[w]===keys[j] || ql[w].indexOf(keys[j])!==-1) score+=2;
+      }
+    }
+    if(score>bestScore){ bestScore=score; best=chatKB[i]; }
+  }
+  if(best && bestScore>0) return best.answer;
+  return "That\'s a great question! I might not have the full details on that, but our team can definitely help. Give us a call at +27 79 585 7454 or email info@nextgrid.co.za and we\'ll get right back to you.";
+}
+
+function sendMsg(){
+  var inp=document.getElementById('chat-input');
+  var q=inp.value.trim();
+  if(!q)return;
+  addMsg('user',q);
+  inp.value='';
+  showTyping();
+  setTimeout(function(){
+    hideTyping();
+    addMsg('bot',findAnswer(q));
+  },800);
+}
+
+function askChip(q){
+  document.getElementById('chat-input').value=q;
+  sendMsg();
+}
+</script>
+
+<script>
+(function(){
+  var b=document.body;
+  var sync=function(){ b.classList.toggle('overlay-open', b.style.overflow==='hidden'); };
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['style']});
+  }
+  sync();
+})();
+</script>
+
+</body>
+</html>
