@@ -59,7 +59,7 @@ tailwind.config = {
 
   .grad-text { color:#15884f; }
   .glow-text { color:#a6e88a; }
-  .grad-bg { background:linear-gradient(135deg,#1fa862 0%,#15937a 60%,#0d8577 100%); }
+  .grad-bg { background:linear-gradient(135deg,#127a48 0%,#0f7a5f 55%,#0b6158 100%); }
   .lime-bg { background:linear-gradient(135deg,#7ed957 0%,#3cc47c 50%,#24c0aa 100%); }
 
   /* Grid texture: the "next grid" motif, used on dark sections */
@@ -175,8 +175,8 @@ tailwind.config = {
   .svc-card img { transition: transform .9s cubic-bezier(.22,1,.36,1); }
   .hex-card img { transition: transform .4s cubic-bezier(.22,1,.36,1); }
 
-  .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
-  .faq-item.open .faq-answer { max-height:360px; }
+  .faq-item .faq-answer { max-height:0; overflow:hidden; visibility:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .45s; }
+  .faq-item.open .faq-answer { max-height:360px; visibility:visible; transition:max-height .45s cubic-bezier(.22,1,.36,1), visibility 0s; }
   .faq-item .chev { transition: transform .35s ease; }
   .faq-item.open .chev { transform: rotate(180deg); }
   .faq-item.open { border-color:#a3eac4; box-shadow:0 12px 32px -14px rgba(31,168,98,.35); }
@@ -341,19 +341,19 @@ tailwind.config = {
       <div class="fade-up d5 mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl">
         <div class="stat-tile rounded-2xl px-4 py-4 text-white">
           <div class="font-display font-black text-2xl"><span class="text-lime">&gt;</span><span data-count="10">10</span> <span class="text-base">MW</span></div>
-          <div class="text-[.72rem] text-white/65 font-medium mt-0.5">Developed &amp; deployed</div>
+          <div class="text-[.72rem] text-white/85 font-medium mt-0.5">Developed &amp; deployed</div>
         </div>
         <div class="stat-tile rounded-2xl px-4 py-4 text-white">
           <div class="font-display font-black text-2xl"><span class="text-lime">&gt;</span><span data-count="100">100</span> <span class="text-base">MVA</span></div>
-          <div class="text-[.72rem] text-white/65 font-medium mt-0.5">Electrical equipment</div>
+          <div class="text-[.72rem] text-white/85 font-medium mt-0.5">Electrical equipment</div>
         </div>
         <div class="stat-tile rounded-2xl px-4 py-4 text-white">
           <div class="font-display font-black text-2xl"><span data-count="20">20</span><span class="text-lime">+</span></div>
-          <div class="text-[.72rem] text-white/65 font-medium mt-0.5">Years of service</div>
+          <div class="text-[.72rem] text-white/85 font-medium mt-0.5">Years of service</div>
         </div>
         <div class="stat-tile rounded-2xl px-4 py-4 text-white">
           <div class="font-display font-black text-2xl"><span data-count="6">6</span><span class="text-lime">+</span></div>
-          <div class="text-[.72rem] text-white/65 font-medium mt-0.5">Market segments</div>
+          <div class="text-[.72rem] text-white/85 font-medium mt-0.5">Market segments</div>
         </div>
       </div>
     </div>
@@ -434,7 +434,7 @@ tailwind.config = {
     <div class="mt-10 reveal rounded-3xl grad-bg text-white px-7 py-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between overflow-hidden relative">
       <div class="grid-tex absolute inset-0 opacity-60 pointer-events-none"></div>
       <div class="relative flex items-center gap-4"><span class="w-12 h-12 rounded-full border-2 border-white/60 flex items-center justify-center text-xl shrink-0"><i class="fas fa-bullseye"></i></span>
-      <div><p class="font-display font-extrabold text-xl">The opportunity is to manage the full energy outcome, not only the equipment.</p><p class="text-white/80 text-sm mt-0.5">Start with the baseline. Then optimise. Then decide what should be funded, automated or built.</p></div></div>
+      <div><p class="font-display font-extrabold text-xl">The opportunity is to manage the full energy outcome, not only the equipment.</p><p class="text-white text-sm mt-0.5">Start with the baseline. Then optimise. Then decide what should be funded, automated or built.</p></div></div>
       <a href="#pathway" class="relative shrink-0 inline-flex items-center gap-2 rounded-full bg-white text-primary-800 px-5 py-3 text-sm font-semibold hover:bg-lime-300 transition">See the pathway <i class="fas fa-arrow-down text-xs"></i></a>
     </div>
     <p class="mt-4 text-xs text-ink-400 text-center">Illustrative Next Grid market experience; final engineering, financial and ESG conclusions require site-specific verification.</p>
@@ -759,7 +759,7 @@ tailwind.config = {
       <div class="faq-item reveal rounded-2xl border border-mist-dark bg-white transition"><button class="faq-q w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false"><span class="font-display font-bold text-ink text-lg">How can a renewable project be funded?</span><i class="chev fas fa-chevron-down text-primary"></i></button><div class="faq-answer"><p class="px-6 pb-6 text-ink-400 leading-relaxed">Typical routes are Capex ownership (lowest long-term cost, full asset ownership), bank-funded (funded ownership with structured repayment) or a PPA / service model (no or low upfront capex, energy bought as a service). The route is chosen once the business case is grounded in measured demand.</p></div></div>
       <div class="faq-item reveal rounded-2xl border border-mist-dark bg-white transition"><button class="faq-q w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false"><span class="font-display font-bold text-ink text-lg">What electrical equipment can you supply?</span><i class="chev fas fa-chevron-down text-primary"></i></button><div class="faq-answer"><p class="px-6 pb-6 text-ink-400 leading-relaxed">For South African and international markets: distribution and power transformers (oil and dry type), mini-substations, mining mini-substations, mobile substations, bulk metering units, NERs and NECRTs, MV and LV switchgear and protection, and skid, containerised and E-House solutions.</p></div></div>
       <div class="faq-item reveal rounded-2xl border border-mist-dark bg-white transition"><button class="faq-q w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false"><span class="font-display font-bold text-ink text-lg">Is the platform score an engineering conclusion?</span><i class="chev fas fa-chevron-down text-primary"></i></button><div class="faq-answer"><p class="px-6 pb-6 text-ink-400 leading-relaxed">No. Platform scoring is a management and decision-support framework. Final engineering, savings, funding and ESG conclusions require competent review and site-specific validation.</p></div></div>
-      <div class="faq-item reveal rounded-2xl border border-mist-dark bg-white transition"><button class="faq-q w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false"><span class="font-display font-bold text-ink text-lg">Can I refer a project to Next Grid?</span><i class="chev fas fa-chevron-down text-primary"></i></button><div class="faq-answer"><p class="px-6 pb-6 text-ink-400 leading-relaxed">Yes. Our <a href="partner-programme.html" class="text-primary font-semibold underline">partner &amp; referral programme</a> offers cash-based referral rewards tiered by project size, partnership opportunities and recognition when a referral results in a qualified project.</p></div></div>
+      <div class="faq-item reveal rounded-2xl border border-mist-dark bg-white transition"><button class="faq-q w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false"><span class="font-display font-bold text-ink text-lg">Can I refer a project to Next Grid?</span><i class="chev fas fa-chevron-down text-primary"></i></button><div class="faq-answer"><p class="px-6 pb-6 text-ink-400 leading-relaxed">Yes. Our <a href="partner-programme.html" class="text-primary-700 font-semibold underline">partner &amp; referral programme</a> offers cash-based referral rewards tiered by project size, partnership opportunities and recognition when a referral results in a qualified project.</p></div></div>
     </div>
   </div>
 </section>
@@ -772,7 +772,7 @@ tailwind.config = {
   <img src="./assets/mark-512.png" alt="" aria-hidden="true" class="ring-deco w-[440px] -right-24 -bottom-40 opacity-20">
   <div class="relative max-w-5xl mx-auto px-5 lg:px-8 text-center text-white reveal">
     <h2 class="font-display font-black text-4xl sm:text-5xl leading-[1.05]">One accountable programme <span class="glow-text">before major energy spend begins.</span></h2>
-    <p class="mt-5 text-lg text-white/75 max-w-2xl mx-auto">Tell us about your sites, your bills and what you're considering. We'll start with the baseline and show you where the value is.</p>
+    <p class="mt-5 text-lg text-white/90 max-w-2xl mx-auto">Tell us about your sites, your bills and what you're considering. We'll start with the baseline and show you where the value is.</p>
     <div class="mt-9 flex flex-wrap justify-center gap-4">
       <a href="tel:+27795857454" class="btn-primary rounded-full px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-phone"></i> Call +27 79 585 7454</a>
       <a href="https://wa.me/27795857454?text=Hi%20Next%20Grid%2C%20I%27d%20like%20to%20discuss%20energy%20management%20for%20our%20sites." target="_blank" rel="noopener" class="btn-outline rounded-full px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
@@ -826,7 +826,7 @@ tailwind.config = {
             </select></div>
         </div>
         <div><label class="label" for="c-msg">How can we help? *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Tell us about your sites, energy spend or project."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 2 + 3? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-full px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 9 + 3? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-full px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
         <p class="form-status rounded-xl bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -976,7 +976,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=5;
+  var _ans=12;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
