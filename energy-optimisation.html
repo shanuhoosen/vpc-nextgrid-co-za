@@ -57,8 +57,8 @@ tailwind.config = {
   .reveal.in { opacity:1; transform:none; }
   .reveal.r2 { transition-delay:.1s } .reveal.r3 { transition-delay:.2s } .reveal.r4 { transition-delay:.3s }
 
-  .grad-text { background:linear-gradient(90deg,#1fa862 0%,#15a07a 55%,#12a593 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .glow-text { background:linear-gradient(90deg,#a6e88a 0%,#7ed957 35%,#54d6c3 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-text { color:#15884f; }
+  .glow-text { color:#a6e88a; }
   .grad-bg { background:linear-gradient(135deg,#1fa862 0%,#15937a 60%,#0d8577 100%); }
   .lime-bg { background:linear-gradient(135deg,#7ed957 0%,#3cc47c 50%,#24c0aa 100%); }
 
@@ -80,7 +80,7 @@ tailwind.config = {
   .power-lines .pulse.p3 { animation-duration:7s; animation-delay:-5s; }
   .power-lines circle { fill:#7ed957; animation:blink 2.4s ease-in-out infinite; }
 
-  .glass { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .stat-tile { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); }
   .paper-glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
 
   /* Hero orbit: the 8-step pathway as a ring */
@@ -89,56 +89,53 @@ tailwind.config = {
   .orbit .ring2 { position:absolute; inset:24%; border-radius:50%; border:1px solid rgba(84,214,195,.25); }
   .orbit-core { position:absolute; left:50%; top:50%; width:40%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 35% 30%, rgba(126,217,87,.28), rgba(7,20,14,.85) 70%); box-shadow:0 0 0 14px rgba(31,168,98,.08), 0 0 60px rgba(126,217,87,.25); }
   .orbit-core img { width:70%; animation:floaty 5s ease-in-out infinite; }
-  .orbit-node { position:absolute; width:19%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(7,20,14,.75); border:1.5px solid rgba(126,217,87,.55); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; color:#fff; text-align:center; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:transform .3s ease, background .3s ease; }
-  .orbit-node:hover { transform:translate(-50%,-50%) scale(1.1); background:rgba(31,168,98,.5); }
+  .orbit-node { position:absolute; width:19%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(7,20,14,.84); border:1.5px solid rgba(126,217,87,.55); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; color:#fff; text-align:center; transition:transform .3s cubic-bezier(.23,1,.32,1), background-color .3s cubic-bezier(.23,1,.32,1); }
   .orbit-node i { color:#a6e88a; font-size:clamp(.85rem,1.6vw,1.1rem); }
   .orbit-node span { font-size:clamp(.55rem,1vw,.68rem); font-weight:700; letter-spacing:.02em; line-height:1.1; }
   .orbit-node b { position:absolute; top:-6px; right:-4px; width:22px; height:22px; border-radius:50%; background:#7ed957; color:#07140e; font-size:.62rem; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:"Hanken Grotesk",sans-serif; }
 
   /* Nav */
-  #main-nav { transition: background .35s ease, box-shadow .35s ease, padding .35s ease; }
-  #main-nav.scrolled { background:rgba(255,255,255,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 6px 30px rgba(7,20,14,.08); padding-top:.65rem; padding-bottom:.65rem; }
+  #main-nav { background-color:rgba(255,255,255,0); -webkit-backdrop-filter:blur(0px) saturate(100%); backdrop-filter:blur(0px) saturate(100%);
+    transition: background-color .28s cubic-bezier(.23,1,.32,1), box-shadow .28s cubic-bezier(.23,1,.32,1), padding .28s cubic-bezier(.23,1,.32,1), -webkit-backdrop-filter .28s cubic-bezier(.23,1,.32,1), backdrop-filter .28s cubic-bezier(.23,1,.32,1); }
+  #main-nav.scrolled { background-color:rgba(255,255,255,.66); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(7,20,14,.06), 0 10px 30px -10px rgba(7,20,14,.18); padding-top:.65rem; padding-bottom:.65rem; }
+  #main-nav.menu-open { background-color:rgba(255,255,255,.84); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 24px 48px -16px rgba(7,20,14,.35); }
+  /* scroll edge: a soft progressive blur where content slides under the glass, no hard divider */
+  #main-nav::after { content:''; position:absolute; left:0; right:0; top:100%; height:16px; pointer-events:none; opacity:0;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); -webkit-mask-image:linear-gradient(to bottom,#000,transparent); mask-image:linear-gradient(to bottom,#000,transparent);
+    transition:opacity .28s cubic-bezier(.23,1,.32,1); }
+  #main-nav.scrolled::after { opacity:1; }
+  #main-nav.scrolled .nav-link { font-weight:600; letter-spacing:.005em; }
   #main-nav .nav-link { color:rgba(255,255,255,.85); }
-  #main-nav .nav-link:hover { color:#a6e88a; }
-  #main-nav.scrolled .nav-link { color:#163025; }
-  #main-nav.scrolled .nav-link:hover { color:#1fa862; }
+  #main-nav.scrolled .nav-link { color:#07140e; }
   #main-nav .brand-name { color:#fff; }
   #main-nav.scrolled .brand-name { color:#07140e; }
   #main-nav .brand-sub { color:rgba(255,255,255,.55); }
-  #main-nav.scrolled .brand-sub { color:#4b6a5e; }
+  #main-nav.scrolled .brand-sub { color:#23443a; }
   #main-nav .burger-line { background:#fff; }
   #main-nav.scrolled .burger-line { background:#07140e; }
   .nav-link { position:relative; }
-  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:linear-gradient(90deg,#7ed957,#12a593); transition:width .3s ease; }
-  .nav-link:hover::after { width:100%; }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:100%; height:2px; background:linear-gradient(90deg,#7ed957,#12a593); transform:scaleX(0); transform-origin:left; transition:transform .3s cubic-bezier(.23,1,.32,1); }
 
-  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
+  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .32s cubic-bezier(.23,1,.32,1); }
   #mobile-menu.open { max-height:640px; }
-  .burger-line { display:block; width:22px; height:2px; border-radius:2px; transition: transform .3s ease, opacity .3s ease; }
+  #mobile-menu > div { opacity:0; transform:translateY(-8px) scale(.98); transform-origin:top center; transition:opacity .16s ease-out, transform .16s ease-out; }
+  #mobile-menu.open > div { opacity:1; transform:none; transition-duration:.26s; transition-timing-function:cubic-bezier(.23,1,.32,1); }
+  #mobile-menu .mobile-link:not(.btn-primary) { font-weight:600; color:#07140e; }
+  .burger-line { display:block; width:22px; height:2px; border-radius:2px; transition: transform .3s cubic-bezier(.23,1,.32,1), opacity .2s ease-out, background-color .28s ease-out; }
   #burger.open .l1 { transform:translateY(6px) rotate(45deg); }
   #burger.open .l2 { opacity:0; }
   #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
 
   /* Buttons */
-  .btn-primary { background:linear-gradient(135deg,#1fa862,#15937a 60%,#0d8577); color:#fff; box-shadow:0 4px 20px rgba(31,168,98,.4); transition:transform .25s ease, box-shadow .25s ease; }
-  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(31,168,98,.55); }
+  .btn-primary { background:linear-gradient(135deg,#15884f,#0d7a58 60%,#0f6a60); color:#fff; box-shadow:0 4px 20px rgba(31,168,98,.4); transition:transform .25s ease, box-shadow .25s ease; }
   .btn-ink { background:#07140e; color:#fff; box-shadow:0 4px 20px rgba(7,20,14,.25); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; }
-  .btn-ink:hover { transform:translateY(-2px); background:#0e2219; box-shadow:0 8px 32px rgba(7,20,14,.35); }
-  .btn-outline { border:2px solid rgba(255,255,255,.6); color:#fff; background:rgba(7,20,14,.45); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:transform .25s ease, background .25s ease, border-color .25s ease; }
-  .btn-outline:hover { transform:translateY(-2px); background:rgba(255,255,255,.1); border-color:#fff; }
+  .btn-outline { border:2px solid rgba(255,255,255,.6); color:#fff; background-color:rgba(7,20,14,.45); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.14); transition:transform .25s cubic-bezier(.23,1,.32,1), background-color .25s ease-out, border-color .25s ease-out; }
 
-  .eyebrow { display:inline-flex; align-items:center; gap:.75rem; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#4b6a5e; }
-  .eyebrow::before { content:''; width:42px; height:2px; background:linear-gradient(90deg,#7ed957,#12a593); border-radius:2px; }
-  .eyebrow.dark { color:rgba(255,255,255,.6); }
-  .section-badge { display:inline-flex; align-items:center; gap:.5rem; background:linear-gradient(135deg,#ecfbf3,#e8fbf8); color:#136c41; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.4rem 1rem; border-radius:50px; border:1px solid #d0f5e1; }
-  .section-badge.dark { background:rgba(126,217,87,.1); color:#a6e88a; border:1px solid rgba(126,217,87,.3); }
   .accent-divider { width:48px; height:3px; background:linear-gradient(90deg,#7ed957,#12a593); border-radius:4px; }
 
   .card-lift { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
-  .card-lift:hover { transform:translateY(-6px); box-shadow:0 24px 50px -14px rgba(14,63,40,.25); border-color:#a3eac4; }
   .icon-tile { transition: transform .35s cubic-bezier(.22,1,.36,1); }
-  .card-lift:hover .icon-tile { transform: scale(1.08) rotate(-3deg); }
-  .num-chip { display:inline-flex; align-items:center; justify-content:center; min-width:2.5rem; height:2.5rem; border-radius:10px; font-family:"Hanken Grotesk",sans-serif; font-weight:800; color:#fff; font-size:.95rem; background:linear-gradient(135deg,#3cc47c,#15884f); }
 
   /* Hub */
   .hub { position:relative; width:100%; max-width:540px; aspect-ratio:1/1; margin:0 auto; }
@@ -146,14 +143,12 @@ tailwind.config = {
   .hub svg.links line { stroke:url(#hubgrad); stroke-width:1.8; stroke-dasharray:5 7; animation:dash 1.6s linear infinite; }
   .hub-center { position:absolute; left:50%; top:50%; width:38%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; box-shadow:0 0 0 18px rgba(31,168,98,.09), 0 0 0 36px rgba(31,168,98,.05), 0 30px 60px -20px rgba(31,168,98,.6); }
   .hub-node { position:absolute; width:22%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:#fff; border:2px solid #a3eac4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; text-align:center; box-shadow:0 12px 30px -12px rgba(7,20,14,.25); transition:transform .3s ease, box-shadow .3s ease; }
-  .hub-node:hover { transform:translate(-50%,-50%) scale(1.08); box-shadow:0 18px 40px -12px rgba(31,168,98,.45); }
   .hub-node span { font-size:clamp(.58rem,1.5vw,.78rem); font-weight:700; color:#163025; line-height:1.15; padding:0 .3rem; }
   .hub-node i { font-size:clamp(.9rem,2.4vw,1.3rem); color:#1fa862; }
 
   /* Pathway snake */
   .path-step { position:relative; z-index:1; }
   .step-circle { width:96px; height:96px; border-radius:50%; background:#fff; border:2px solid #a3eac4; box-shadow:0 0 0 9px rgba(31,168,98,.06); color:#1fa862; display:flex; align-items:center; justify-content:center; font-size:1.8rem; position:relative; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
-  .path-step:hover .step-circle { transform:translateY(-4px) scale(1.06); box-shadow:0 0 0 9px rgba(31,168,98,.1), 0 18px 34px -12px rgba(31,168,98,.5); }
   .step-num { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:34px; height:34px; border-radius:50%; color:#fff; font-family:"Hanken Grotesk",sans-serif; font-weight:800; font-size:.8rem; display:flex; align-items:center; justify-content:center; border:3px solid #fff; background:linear-gradient(135deg,#3cc47c,#15884f); }
   .flow-line { position:absolute; height:4px; border-radius:4px; background:linear-gradient(90deg,#a3eac4 0 50%,#1fa862 50% 100%); background-size:40px 4px; animation:shimmer 2.2s linear infinite; }
   .flow-line.rev { animation-direction:reverse; }
@@ -167,9 +162,7 @@ tailwind.config = {
   .bar { height:9px; border-radius:6px; background:#e1eee6; overflow:hidden; }
   .bar > div { height:100%; border-radius:6px; width:0; background:linear-gradient(90deg,#3cc47c,#12a593); transition:width 1.4s cubic-bezier(.22,1,.36,1); }
   .stake { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-  .stake:hover { transform:translateX(4px); border-color:#a3eac4; box-shadow:0 12px 30px -16px rgba(31,168,98,.4); }
   .chain-dot { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#a6e88a; font-size:1.15rem; border:2px solid rgba(126,217,87,.55); background:rgba(126,217,87,.08); transition:transform .3s ease, background .3s ease; }
-  .chain-item:hover .chain-dot { transform:scale(1.1); background:rgba(126,217,87,.22); }
 
   /* Gauges */
   .gauge circle { fill:none; stroke-width:9; }
@@ -178,13 +171,9 @@ tailwind.config = {
 
   /* Layers */
   .layer { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
-  .layer:hover { transform:translateY(-4px); box-shadow:0 24px 50px -18px rgba(14,63,40,.25); border-color:#a3eac4; }
-  .layer-num { font-family:"Hanken Grotesk",sans-serif; font-weight:900; font-size:4.5rem; line-height:1; background:linear-gradient(180deg,#d0f5e1,#ffffff); -webkit-background-clip:text; background-clip:text; color:transparent; }
 
   .svc-card img { transition: transform .9s cubic-bezier(.22,1,.36,1); }
-  .svc-card:hover img { transform: scale(1.07); }
   .hex-card img { transition: transform .4s cubic-bezier(.22,1,.36,1); }
-  .hex-card:hover img { transform: rotate(-8deg) scale(1.08); }
 
   .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
   .faq-item.open .faq-answer { max-height:360px; }
@@ -192,24 +181,84 @@ tailwind.config = {
   .faq-item.open .chev { transform: rotate(180deg); }
   .faq-item.open { border-color:#a3eac4; box-shadow:0 12px 32px -14px rgba(31,168,98,.35); }
 
-  .field { width:100%; border:1.5px solid #dbe9e1; border-radius:12px; padding:.8rem 1rem; font:inherit; font-size:.95rem; background:#fff; color:#163025; transition:border-color .2s ease, box-shadow .2s ease; }
+  .field { width:100%; border:1.5px solid #dbe9e1; border-radius:12px; padding:.8rem 1rem; font:inherit; font-size:1rem; background:#fff; color:#163025; transition:border-color .2s ease, box-shadow .2s ease; }
   .field:focus { outline:none; border-color:#1fa862; box-shadow:0 0 0 4px rgba(31,168,98,.14); }
   .label { display:block; font-size:.82rem; font-weight:600; color:#163025; margin-bottom:.4rem; }
 
   .scroll-mouse { width:24px; height:38px; border:2px solid rgba(255,255,255,.55); border-radius:14px; position:relative; }
   .scroll-mouse::after { content:''; position:absolute; left:50%; top:7px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:#7ed957; animation:scrollDot 1.8s ease-in-out infinite; }
 
-  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:all .35s ease; }
-  #to-top.show { opacity:1; pointer-events:auto; transform:none; }
+  #to-top { color:#fff; background-color:rgba(7,20,14,.62); border:1px solid rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 24px -8px rgba(7,20,14,.5);
+    -webkit-backdrop-filter:blur(0px) saturate(100%); backdrop-filter:blur(0px) saturate(100%);
+    opacity:0; pointer-events:none; transform:translateY(10px) scale(.94);
+    transition:opacity .16s ease-out, transform .16s ease-out, background-color .2s ease-out, -webkit-backdrop-filter .16s ease-out, backdrop-filter .16s ease-out; }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none; -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); transition-duration:.26s; transition-timing-function:cubic-bezier(.23,1,.32,1); }
 
-  #wa-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,.4); z-index:9998; transition:transform .25s ease, box-shadow .25s ease; }
-  #wa-float:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 8px 30px rgba(37,211,102,.55); }
-  #wa-float .wa-tip { position:absolute; left:66px; white-space:nowrap; background:#07140e; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:8px; opacity:0; transform:translateX(-6px); transition:all .25s ease; pointer-events:none; }
-  #wa-float:hover .wa-tip { opacity:1; transform:none; }
+  #wa-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,.4); z-index:9998; transition:transform .25s cubic-bezier(.23,1,.32,1), box-shadow .25s cubic-bezier(.23,1,.32,1); }
+  #wa-float .wa-tip { position:absolute; left:66px; white-space:nowrap; background-color:rgba(7,20,14,.72); color:#fff; font-size:.78rem; font-weight:700; letter-spacing:.01em; padding:.45rem .75rem; border-radius:10px; border:1px solid rgba(255,255,255,.12);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px -6px rgba(0,0,0,.4); -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px);
+    opacity:0; transform:translateX(-6px) scale(.96); transform-origin:left center; pointer-events:none;
+    transition:opacity .16s ease-out, transform .16s ease-out, -webkit-backdrop-filter .16s ease-out, backdrop-filter .16s ease-out; }
 
   section[id] { scroll-margin-top:84px; }
   .form-status { display:none; }
   .form-status.show { display:block; }
+
+  /* hover lifts only where a real pointer can hover (no sticky hover on touch) */
+  @media (hover:hover) {
+    .orbit-node:hover { transform:translate(-50%,-50%) scale(1.1); background:rgba(31,168,98,.5); }
+    #main-nav .nav-link:hover { color:#a6e88a; }
+    #main-nav.scrolled .nav-link:hover { color:#1fa862; }
+    .nav-link:hover::after { transform:scaleX(1); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(31,168,98,.55); }
+    .btn-ink:hover { transform:translateY(-2px); background:#0e2219; box-shadow:0 8px 32px rgba(7,20,14,.35); }
+    .btn-outline:hover { transform:translateY(-2px); background-color:rgba(255,255,255,.14); border-color:#fff; }
+    .card-lift:hover { transform:translateY(-6px); box-shadow:0 24px 50px -14px rgba(14,63,40,.25); border-color:#a3eac4; }
+    .card-lift:hover .icon-tile { transform: scale(1.08) rotate(-3deg); }
+    .hub-node:hover { transform:translate(-50%,-50%) scale(1.08); box-shadow:0 18px 40px -12px rgba(31,168,98,.45); }
+    .path-step:hover .step-circle { transform:translateY(-4px) scale(1.06); box-shadow:0 0 0 9px rgba(31,168,98,.1), 0 18px 34px -12px rgba(31,168,98,.5); }
+    .stake:hover { transform:translateX(4px); border-color:#a3eac4; box-shadow:0 12px 30px -16px rgba(31,168,98,.4); }
+    .chain-item:hover .chain-dot { transform:scale(1.1); background:rgba(126,217,87,.22); }
+    .layer:hover { transform:translateY(-4px); box-shadow:0 24px 50px -18px rgba(14,63,40,.25); border-color:#a3eac4; }
+    .svc-card:hover img { transform: scale(1.07); }
+    .hex-card:hover img { transform: rotate(-8deg) scale(1.08); }
+    #to-top.show:hover { background-color:rgba(21,136,79,.82); }
+    #wa-float:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 8px 30px rgba(37,211,102,.55); }
+    #wa-float:hover .wa-tip { opacity:1; transform:none; -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); transition-duration:.24s; transition-timing-function:cubic-bezier(.23,1,.32,1); }
+  }
+
+  /* browser surfaces + touch */
+  html { -webkit-tap-highlight-color:transparent; }
+  footer li > a, nav[aria-label="Breadcrumb"] a { display:inline-block; padding:.65rem .15rem; margin:-.65rem -.15rem; }
+  ::selection { background:#a3eac4; color:#07140e; }
+  :focus-visible { outline:2px solid #1fa862; outline-offset:3px; border-radius:6px; }
+  .bg-ink :focus-visible, footer :focus-visible, .hero-bg :focus-visible { outline-color:#7ed957; }
+  .field:focus-visible { outline:none; }
+  .btn-primary:active, .btn-ink:active, .btn-outline:active, #to-top.show:active, #wa-float:active, .faq-q:active { transform:scale(.97); transition-duration:.08s; }
+
+  /* accessibility: solid glass, higher contrast, calmer motion */
+  @media (prefers-reduced-transparency: reduce) {
+    #main-nav.scrolled, #main-nav.menu-open { background-color:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    #main-nav::after { display:none; }
+    #to-top, #to-top.show, #wa-float .wa-tip, #wa-float:hover .wa-tip { background-color:#07140e; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .btn-outline { background-color:rgba(7,20,14,.88); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  }
+  @media (prefers-contrast: more) {
+    #main-nav.scrolled, #main-nav.menu-open { background-color:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:inset 0 -1px 0 #07140e; }
+    #to-top, #wa-float .wa-tip { background-color:#07140e; border-color:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .btn-outline { background-color:#07140e; border-color:#fff; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; scroll-behavior:auto !important; }
+    .fade-up { animation:none !important; }
+    .reveal, .reveal.in { opacity:1 !important; transform:none !important; transition:none !important; }
+    .ring-deco, .orbit .ring, .orbit-core img, .power-lines .pulse, .power-lines circle, .hub svg.links line, .flow-line, .scroll-mouse::after { animation:none !important; }
+    .hero-bg, .parallax-band { background-attachment:scroll; }
+    .donut circle.val, .bar > div, .gauge .g-val { transition:none !important; }
+    #main-nav, #to-top, #wa-float .wa-tip, #mobile-menu, #mobile-menu > div, .burger-line { transition-property:opacity, background-color !important; transition-duration:.2s !important; }
+    #to-top, #mobile-menu > div, #wa-float .wa-tip { transform:none !important; }
+    .card-lift, .layer, .stake, .hub-node, .orbit-node, .step-circle, .svc-card img, .hex-card img, .icon-tile, .chain-dot, .btn-primary, .btn-ink, .btn-outline, #wa-float { transition:none !important; }
+  }
 </style>
   <link rel="icon" href="./assets/favicon.png">
   <link rel="shortcut icon" href="./assets/favicon.png">
@@ -243,7 +292,7 @@ tailwind.config = {
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="xl:hidden bg-white">
+  <div id="mobile-menu" class="xl:hidden">
     <div class="px-5 py-4 flex flex-col gap-1 text-ink-700 font-medium border-t border-mist-dark">
       <a href="index.html#gap" class="mobile-link py-2.5">The energy management gap</a>
       <a href="index.html#pathway" class="mobile-link py-2.5">Managed pathway</a>
@@ -280,7 +329,6 @@ tailwind.config = {
     </nav>
     <div class="mt-6 flex items-center gap-4 fade-up d2">
       <span class="w-16 h-16 rounded-2xl lime-bg text-ink flex items-center justify-center text-2xl shadow-lg shadow-primary/30"><i class="fas fa-gauge-high"></i></span>
-      <span class="glass rounded-full px-4 py-2 text-white/85 text-xs font-semibold uppercase tracking-[.16em]">Energy Optimisation Solutions</span>
     </div>
     <h1 class="fade-up d3 mt-6 font-display font-black text-white text-[2.4rem] leading-[1.04] sm:text-6xl max-w-4xl">Find the savings that get skipped in the rush to solar.</h1>
     <p class="fade-up d4 mt-5 font-display font-extrabold text-2xl sm:text-3xl glow-text inline-block">Efficiency, monitoring and control</p>
@@ -304,8 +352,7 @@ tailwind.config = {
       </div>
     </div>
     <div class="reveal r2">
-      <span class="eyebrow">Energy Optimisation Solutions</span>
-      <h2 class="mt-5 font-display font-black text-4xl sm:text-[2.7rem] leading-[1.06] text-ink">What we deliver</h2>
+      <h2 class="font-display font-black text-4xl sm:text-[2.7rem] leading-[1.06] text-ink">What we deliver</h2>
       <p class="mt-5 text-lg text-ink-400 leading-relaxed">Efficiency, controls and optimisation opportunities are often skipped in the rush to solar. Next Grid starts with an energy gap analysis and low-cost/no-cost savings, then adds real-time monitoring, asset management and technology-driven regulation so improvement is measured, controlled and sustained.</p>
       <ul class="mt-8 space-y-5"><li class="flex gap-4"><span class="shrink-0 w-12 h-12 rounded-xl bg-primary-50 text-primary flex items-center justify-center text-lg"><i class="fas fa-magnifying-glass-chart"></i></span><div><h3 class="font-display font-bold text-ink">Energy efficiency solutions</h3><p class="text-sm text-ink-400">Energy gap analysis and low-cost/no-cost energy savings.</p></div></li><li class="flex gap-4"><span class="shrink-0 w-12 h-12 rounded-xl bg-accent-50 text-accent-600 flex items-center justify-center text-lg"><i class="fas fa-tower-cell"></i></span><div><h3 class="font-display font-bold text-ink">Energy management services</h3><p class="text-sm text-ink-400">Real-time monitoring and asset management.</p></div></li><li class="flex gap-4"><span class="shrink-0 w-12 h-12 rounded-xl bg-primary-50 text-primary flex items-center justify-center text-lg"><i class="fas fa-wave-square"></i></span><div><h3 class="font-display font-bold text-ink">Voltage &amp; frequency regulation</h3><p class="text-sm text-ink-400">Technology-driven energy savings.</p></div></li></ul>
     </div>
@@ -318,8 +365,7 @@ tailwind.config = {
   <img src="./assets/mark-512.png" alt="" aria-hidden="true" class="ring-deco w-[460px] -left-36 -bottom-40 opacity-[.08]">
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="max-w-3xl reveal">
-      <div class="section-badge dark"><i class="fas fa-bolt text-xs"></i> Energy Optimisation Solutions</div>
-      <h2 class="mt-5 font-display font-black text-4xl sm:text-5xl leading-[1.05]">What optimisation covers</h2>
+      <h2 class="font-display font-black text-4xl sm:text-5xl leading-[1.05]">What optimisation covers</h2>
     </div>
     <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="reveal card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl lime-bg text-ink flex items-center justify-center text-xl"><i class="fas fa-magnifying-glass-chart"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Energy gap analysis</h3><p class="mt-1 text-sm text-white/55">Where the waste really is</p></div><div class="reveal r2 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl grad-bg text-white flex items-center justify-center text-xl"><i class="fas fa-hand-holding-dollar"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Low-cost / no-cost savings</h3><p class="mt-1 text-sm text-white/55">Quick wins first</p></div><div class="reveal r3 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl bg-white text-primary-700 flex items-center justify-center text-xl"><i class="fas fa-tower-cell"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Real-time monitoring</h3><p class="mt-1 text-sm text-white/55">See load as it happens</p></div><div class="reveal r4 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl lime-bg text-ink flex items-center justify-center text-xl"><i class="fas fa-boxes-stacked"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Asset management</h3><p class="mt-1 text-sm text-white/55">Asset-level visibility</p></div><div class="reveal card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl grad-bg text-white flex items-center justify-center text-xl"><i class="fas fa-wave-square"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Voltage regulation</h3><p class="mt-1 text-sm text-white/55">Technology-driven savings</p></div><div class="reveal r2 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl bg-white text-primary-700 flex items-center justify-center text-xl"><i class="fas fa-signal"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Frequency regulation</h3><p class="mt-1 text-sm text-white/55">Stable, efficient supply</p></div><div class="reveal r3 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl lime-bg text-ink flex items-center justify-center text-xl"><i class="fas fa-credit-card"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Payment systems</h3><p class="mt-1 text-sm text-white/55">Energy integration</p></div><div class="reveal r4 card-lift group rounded-3xl bg-white/[.04] border border-white/10 p-6 hover:border-lime/50"><span class="icon-tile w-14 h-14 rounded-2xl grad-bg text-white flex items-center justify-center text-xl"><i class="fas fa-diagram-project"></i></span><h3 class="mt-5 font-display font-extrabold text-lg leading-snug">Energy management systems</h3><p class="mt-1 text-sm text-white/55">Integration &amp; optimisation</p></div></div>
   </div>
@@ -329,8 +375,7 @@ tailwind.config = {
 <section id="fit" class="relative py-24 lg:py-28 bg-mist overflow-hidden">
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-3xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-route text-xs"></i> Inside the managed pathway</div>
-      <h2 class="mt-5 font-display font-black text-3xl sm:text-4xl leading-[1.08] text-ink">Where this sits in our <span class="grad-text">8-step managed service</span></h2>
+      <h2 class="font-display font-black text-3xl sm:text-4xl leading-[1.08] text-ink">Where this sits in our <span class="grad-text">8-step managed service</span></h2>
       <p class="mt-5 text-ink-400 leading-relaxed">Each service can stand alone, but the full value is created when it runs inside one programme, from baseline to funded execution.</p>
     </div>
     <div class="mt-12 reveal relative rounded-[28px] bg-white border border-mist-dark p-6 sm:p-10 shadow-lg shadow-primary-900/5">
@@ -349,8 +394,7 @@ tailwind.config = {
 <section id="more" class="relative py-20 bg-ink-800 text-white overflow-hidden">
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
     <div class="reveal">
-      <div class="section-badge dark"><i class="fas fa-circle-nodes text-xs"></i> Our services</div>
-      <h2 class="mt-5 font-display font-black text-3xl sm:text-4xl leading-tight">Empowering the renewable &amp; electrical <span class="glow-text">infrastructure value chain.</span></h2>
+      <h2 class="font-display font-black text-3xl sm:text-4xl leading-tight">Empowering the renewable &amp; electrical <span class="glow-text">infrastructure value chain.</span></h2>
       <p class="mt-4 text-white/65 leading-relaxed">Supplier, EPCM or co-developer roles depending on project needs, with end-to-end management and quality assurance and compliance oversight.</p>
     </div>
     <div class="reveal r2 space-y-3"><a href="balance-of-plant-reticulation.html" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.03] hover:border-white/30 p-4 transition"><span class="shrink-0 w-12 h-12 rounded-xl bg-white/10 text-lime flex items-center justify-center text-lg"><i class="fas fa-bolt"></i></span><span class="flex-1 font-display font-bold">Balance of Plant &amp; Electrical Reticulation</span><i class="fas fa-arrow-right text-white/40 group-hover:text-lime group-hover:translate-x-1 transition"></i></a><a href="renewable-energy-systems.html" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.03] hover:border-white/30 p-4 transition"><span class="shrink-0 w-12 h-12 rounded-xl bg-white/10 text-lime flex items-center justify-center text-lg"><i class="fas fa-solar-panel"></i></span><span class="flex-1 font-display font-bold">Renewable Energy Systems</span><i class="fas fa-arrow-right text-white/40 group-hover:text-lime group-hover:translate-x-1 transition"></i></a><a href="energy-optimisation.html" class="group flex items-center gap-4 rounded-2xl border border-lime/60 bg-white/[.08] p-4 transition" aria-current="page"><span class="shrink-0 w-12 h-12 rounded-xl lime-bg text-ink flex items-center justify-center text-lg"><i class="fas fa-gauge-high"></i></span><span class="flex-1 font-display font-bold">Energy Optimisation Solutions</span><span class="text-[.65rem] font-bold uppercase tracking-[.14em] text-lime">You are here</span></a></div>
@@ -361,8 +405,7 @@ tailwind.config = {
 <section id="contact" class="relative py-24 lg:py-28 bg-white">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-2xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-comments text-xs"></i> Ready to talk?</div>
-      <h2 class="mt-5 font-display font-black text-4xl sm:text-5xl leading-[1.05] text-ink">Want to see where your energy is going?</h2>
+      <h2 class="font-display font-black text-4xl sm:text-5xl leading-[1.05] text-ink">Want to see where your energy is going?</h2>
       <div class="accent-divider mx-auto mt-6"></div>
       <p class="mt-6 text-lg text-ink-400">Send us a few details and the Next Grid team will come back to you.</p>
     </div>
@@ -377,7 +420,7 @@ tailwind.config = {
           <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-envelope"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Email</div><a href="mailto:info@nextgrid.co.za" class="block font-semibold hover:text-lime-300 transition break-all">info@nextgrid.co.za</a></div></li>
           <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-earth-africa"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Markets</div><p class="font-semibold leading-snug">South African and international markets</p></div></li>
         </ul>
-        <a href="https://wa.me/27795857454?text=Hi%20Next%20Grid%2C%20I%27d%20like%20to%20discuss%20Energy%20Optimisation%20Solutions." target="_blank" rel="noopener" class="relative mt-10 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-5 py-3 text-sm font-semibold hover:brightness-110 transition"><i class="fab fa-whatsapp text-lg"></i> Chat on WhatsApp</a>
+        <a href="https://wa.me/27795857454?text=Hi%20Next%20Grid%2C%20I%27d%20like%20to%20discuss%20Energy%20Optimisation%20Solutions." target="_blank" rel="noopener" class="relative mt-10 inline-flex items-center gap-2 rounded-full bg-[#075E54] text-white px-5 py-3 text-sm font-semibold hover:bg-[#0a7366] transition-colors"><i class="fab fa-whatsapp text-lg"></i> Chat on WhatsApp</a>
       </div>
       <form id="contact-form" class="reveal r2 lg:col-span-3 rounded-[28px] border border-mist-dark p-8 sm:p-10 space-y-5 bg-white shadow-xl shadow-ink/5" data-subject="Energy Optimisation Solutions enquiry" action="javascript:void(0)"><div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;"><input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></div>
         <div class="grid sm:grid-cols-2 gap-5">
@@ -388,7 +431,7 @@ tailwind.config = {
         </div>
         <input type="hidden" name="Interest" value="Energy Optimisation Solutions">
         <div><label class="label" for="c-msg">How can we help? *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Tell us about your site or project."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 5 + 7? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-full px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 9 + 1? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-full px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
         <p class="form-status rounded-xl bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -442,31 +485,32 @@ tailwind.config = {
 </footer>
 
 <a id="wa-float" href="https://wa.me/27795857454?text=Hi%20Next%20Grid%2C%20I%27d%20like%20to%20discuss%20energy%20management%20for%20our%20sites." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i><span class="wa-tip">Chat on WhatsApp</span></a>
-<button id="to-top" class="fixed left-[28px] bottom-[92px] z-40 w-11 h-11 rounded-full bg-ink text-white shadow-lg shadow-ink/30 hover:bg-primary" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<button id="to-top" class="fixed left-[28px] bottom-[92px] z-40 w-11 h-11 rounded-full" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
 <script>
 (function(){
   var nav=document.getElementById('main-nav');
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var toTop=document.getElementById('to-top');
   function onScroll(){
     var y=window.scrollY;
-    nav.classList.toggle('scrolled', y>80);
+    var mm=document.getElementById('mobile-menu'); nav.classList.toggle('scrolled', y>40 || !!(mm && mm.classList.contains('open')));
     toTop.classList.toggle('show', y>600);
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:RM?'auto':'smooth'}); });
 
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
       var id=a.getAttribute('href'); if(id.length<2) return;
       var el=document.querySelector(id); if(!el) return;
       e.preventDefault();
-      window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'});
+      window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior:RM?'auto':'smooth'});
     });
   });
 
   var burger=document.getElementById('burger'), menu=document.getElementById('mobile-menu');
-  function setMenu(open){ menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if(open) nav.classList.add('scrolled'); else onScroll(); }
+  function setMenu(open){ menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); nav.classList.toggle('menu-open', open); if(open) nav.classList.add('scrolled'); else onScroll(); }
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
   menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 
@@ -480,7 +524,7 @@ tailwind.config = {
     function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1400,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }); },{threshold:.5});
-  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+  if(!RM) document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
 
   // Gauges: each ring simply draws closed on view (no implied percentage); the figure inside is the client's own.
   var gio=new IntersectionObserver(function(entries){ entries.forEach(function(e){
@@ -537,7 +581,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=12;
+  var _ans=10;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
@@ -552,11 +596,11 @@ tailwind.config = {
 
 <!-- Chatbot Widget -->
 <style>
-  #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#07140e; color:#fff; border:2px solid #12a593; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:all 0.3s; }
+  #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#07140e; color:#fff; border:2px solid #12a593; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:transform .3s ease-out, box-shadow .3s ease-out, background-color .3s ease-out; }
   #chatbot-btn-logo { width:78%; height:78%; object-fit:contain; display:block; }
   #chatbot-label { position:fixed; bottom:98px; right:24px; background:#12a593; color:#ffffff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
   #chatbot-btn:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(0,0,0,0.3); }
-  #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100vh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
+  #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100dvh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
   #chatbot-window.open { display:flex; }
   #chat-header { background:#1fa862; color:#fff; padding:16px 16px 12px; }
   #chat-header h3 { margin:0; font-size:15px; font-weight:700; color:#fff; font-family:inherit; }
@@ -568,7 +612,7 @@ tailwind.config = {
   .chat-user { background:#12a593; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
   .chat-typing { background:#f1f5f9; color:#94a3b8; border-bottom-left-radius:4px; font-style:italic; }
   #chat-quick { border-top:1px solid #f1f5f9; padding:8px 14px; display:flex; flex-wrap:wrap; gap:4px; }
-  .chat-chip { padding:5px 10px; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:20px; cursor:pointer; font-size:11px; transition:all 0.2s; white-space:nowrap; }
+  .chat-chip { padding:5px 10px; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:20px; cursor:pointer; font-size:11px; transition:background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; white-space:nowrap; }
   .chat-chip:hover { background:#12a593; color:#fff; border-color:#12a593; }
   #chat-input-row { display:flex; border-top:1px solid #e2e8f0; }
   #chat-input { flex:1; border:none; padding:12px 14px; font-size:13px; outline:none; color:#0f172a; background:#fff; caret-color:#0f172a; }
@@ -589,7 +633,7 @@ tailwind.config = {
   { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
 </style>
 
-<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with Next Grid"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="Next Grid" style="width:80%;height:80%;object-fit:contain"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#12a593;">✕</span></button>
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><script>(function(){var l=document.getElementById('chatbot-label');function f(){var b=innerHeight+scrollY>=document.documentElement.scrollHeight-140;l.style.visibility=b?'hidden':'';}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with Next Grid"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="Next Grid" style="width:80%;height:80%;object-fit:contain"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#12a593;">✕</span></button>
 <div id="chatbot-window">
   <div id="chat-header">
     <h3><span class="status"></span>Next Grid</h3>
